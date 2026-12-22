@@ -1,4 +1,4 @@
-# Formula Student Accumulator: BMS Simulator
+# Formula Accumulator: BMS Simulator
 
 This project was built to explore the fundamental physics and software logic behind a Battery Management System (BMS). Written entirely in bare-metal C using the programming foundations I developed during my first semester studying Computer Engineering, the software is designed to mimic a 1Hz real-time control loop for a high-voltage electric race car. 
 
@@ -7,14 +7,14 @@ It serves as a Software-in-the-Loop (SIL) simulation bridging the gap between ba
 ## Core Features
 
 * **Real-Time Telemetry Simulation:** Generates dynamic data for a 100-cell accumulator, incorporating stochastic sensor noise to mimic real-world hardware inaccuracies.
-* **Dynamic Finite State Machine (FSM):** Implements automated state transitions (`STARTUP`, `IDLE`, `ACTIVE`, `FAULT`) based on instantaneous current draw and driver load.
+* **Dynamic Finite State Machine (FSM):** Implements automated state transitions (`STARTUP`, `IDLE`, `ACTIVE`, `FAULT`) based on insftantaneous current draw and driver load.
 * **Realistic EV Physics Engine:** Simulates highly accurate accumulator physics, including voltage sag driven by internal resistance and a 250-Amp total current swing (-200A discharge to +50A regenerative braking).
 * **State of Charge (SoC) Tracking:** Utilizes a Coulomb Counting algorithm to calculate battery depletion and charging over time.
 * **Hardware Safety Interlocks:** Features a dynamic Regen Limiter to prevent over-voltage spikes when the battery is full, alongside strict fault-trigger limits for Over/Under Voltage, Temperature, and SoC.
 
 ## The Physics Engine
 
-Rather than relying on purely random integers, this simulator is built on a realistic physics model that mirrors the behavior of a physical Formula Student accumulator. 
+Rather than relying on purely random integers, this simulator is built on a realistic physics model that mirrors the behavior of a physical Formula accumulator. 
 
 ### 1. The Load Profile
 The simulated `pack_current` represents the dynamic demands of a race track. Using a stochastic generator, the current swings between **-200.0A** (representing peak discharge during heavy acceleration) and **+50.0A** (representing regenerative braking). 
